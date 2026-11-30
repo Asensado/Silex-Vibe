@@ -23,6 +23,12 @@ Do not blindly replace an existing origin or push to upstream. For a fresh insta
 
 The fork has [foundation](https://github.com/Asensado/Silex-Vibe/milestone/1) and [secure platform](https://github.com/Asensado/Silex-Vibe/milestone/2) milestones, plus a [designer issue](https://github.com/Asensado/Silex-Vibe/issues/1). The local foundation is published; no production deployment or upstream pull request is claimed.
 
+## Compiled alpha download
+
+The `v0.1.0-alpha.1` GitHub release includes `silex-vibe-v0.1.0-alpha.1-web.zip`, containing the built application at the archive root, and `SHA256SUMS.txt`. This is ready for a static host; GitHub's automatic Source code ZIP is the source checkout and requires building.
+
+For a first preview without build settings: create a Cloudflare Pages Direct Upload project, choose the compiled web ZIP, and deploy. The ZIP includes `_headers` and `_redirects`. Direct Upload does not automatically publish GitHub pushes; upload later builds, configure CI deployment, or create a separate Git-integrated project later. No provider deployment is claimed by this documentation.
+
 ## Static Cloudflare Pages preview
 
 After account access is established and reviewed:
@@ -33,7 +39,7 @@ After account access is established and reviewed:
 4. Preserve `_headers` and `_redirects` (the `/editor` route maps to `editor.html`). The static dev server's security headers and Pages headers are intentionally consistent. HTTPS must be used in production.
 5. Restrict preview access with an existing approved access solution if required; this source has no invitation gate. Do not describe a publicly accessible local editor as an authenticated beta.
 6. Verify the provider's deployment result and URL, then exercise actual saving, imports, preview and exports on that exact origin. Browser-local projects do not automatically move between localhost and hosted origins.
-7. Publish corresponding source for the exact deployed version with its lockfile/build instructions and an obvious source link. Update the Vibe UI's upstream-only source link to include the verified fork/source version before a network release.
+7. Publish corresponding source for the exact deployed version with its lockfile/build instructions and an obvious source link. The alpha homepage and editor link to the corresponding Vibe release tag and preserve upstream attribution; update these links for subsequent release tags.
 
 This is a deployment procedure, not evidence of an executed deployment. No Cloudflare binding IDs or production domains have been invented.
 

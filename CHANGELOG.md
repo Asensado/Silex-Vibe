@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.0-alpha.1 — local edition public preview — 2026-11-29
+
+- Added direct links to the corresponding Vibe release source from the homepage and editor, preserving upstream attribution.
+- Marked the package and interface with the alpha version.
+
 - Reorganized the designer into a persistent vertical tool rail and a separate content panel, with keyboard navigation and a current-page selector.
 - Split the inspector into working Style and Settings tabs; grouped native controls into Layout, Spacing, Size, Typography, Appearance and advanced positioning/effects.
 - Added property and layer search without rewriting saved project styles.

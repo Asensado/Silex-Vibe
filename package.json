@@ -1,6 +1,6 @@
 {
   "name": "@asensado/silex-vibe",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "Free, portable visual website builder based on Silex.",
   "author": "Asensado",
   "license": "AGPL-3.0-only",
