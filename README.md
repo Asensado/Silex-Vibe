@@ -20,6 +20,7 @@ Open **http://127.0.0.1:6805** for the homepage, or **http://127.0.0.1:6805/edit
 ## Implemented in the local edition
 
 - A separate responsive homepage with starter-template links, honest release status and a future community-template roadmap.
+- Compact designer tool rail, separate Style/Settings inspector tabs, searchable style properties and layers, and self-contained SVG icons.
 - Real GrapesJS canvas, inline text editing, nesting, layers, selection, duplication, deletion, undo and redo.
 - Tap-to-insert alternative to dragging; ready-made responsive sections and a studio starter.
 - Multi-page projects, page titles, responsive viewports down to 320px, styling, classes, Flexbox and Grid controls.
@@ -37,7 +38,7 @@ Use **Export editable project** for an independent backup. Browser storage is de
 
 Account authentication, invitations, Brevo, Google OAuth, hosted dashboards, `/asensado/admin`, D1/R2 storage, provider monitoring, GitHub/Cloudflare connections, and direct publishing are **not implemented**. No provider status is simulated. Custom JavaScript, executable embeds and custom frame headers are rejected in this release; a separate-origin architecture is required before enabling them. Native upstream project files are not yet interchangeable with the versioned Vibe wrapper; do not overwrite originals.
 
-Cloud deployment and GitHub fork creation have not been claimed or configured. The planned repository address in package metadata is a destination, not evidence that it exists.
+The [Asensado/Silex-Vibe fork](https://github.com/Asensado/Silex-Vibe) exists and is configured as origin. Current implementation changes remain local pending manual review; no cloud deployment has been performed.
 
 ## Verify
 

@@ -8,24 +8,19 @@ No provider resources have been provisioned, credentials saved, paid plans enabl
 
 ## GitHub fork
 
-The connected GitHub integration can read the account but exposes no fork-creation tool. Local `gh auth status` reports expired Asensado credentials. Complete authentication yourself; do not paste tokens into chat or repository files:
+The fork exists at **https://github.com/Asensado/Silex-Vibe** and its upstream parent was verified as `silexlabs/Silex`. The checkout's `origin` points to that fork; `upstream` remains the original Silex repository. GitHub authentication was verified with network access. A network-restricted execution can report a misleading authentication failure; check on the host before replacing credentials.
+
+Current implementation changes are local. The repository's AGENTS.md requires manual review of the latest change before pushing. After that review:
 
 ```sh
-gh auth login --hostname github.com --web
 gh auth status
-gh repo fork silexlabs/Silex --fork-name Silex-Vibe --clone=false
-```
-
-Verify the returned owner/repository is `Asensado/Silex-Vibe` before setting the origin:
-
-```sh
-git remote add origin https://github.com/Asensado/Silex-Vibe.git
 git remote -v
-# After reviewing and manually exercising the editor:
 git push -u origin codex/foundation
 ```
 
-If `origin` already exists, inspect it instead of adding/replacing it blindly. Preserve `upstream` pointing at silexlabs/Silex. A future PR to Asensado's main branch should describe the local foundation and its limitations, rather than present it as the finished hosted product. Do not submit to upstream without meeting its contribution policies.
+Do not blindly replace an existing origin or push to upstream. For a fresh installation without a fork, authenticate with `gh auth login --hostname github.com --web`, then create it using `gh repo fork silexlabs/Silex --fork-name Silex-Vibe --clone=false --remote=false`. No tokens belong in chat or repository files.
+
+The fork has [foundation](https://github.com/Asensado/Silex-Vibe/milestone/1) and [secure platform](https://github.com/Asensado/Silex-Vibe/milestone/2) milestones, plus a [designer/manual-review issue](https://github.com/Asensado/Silex-Vibe/issues/1). No implementation branch, pull request or production deployment has been published.
 
 ## Static Cloudflare Pages preview
 

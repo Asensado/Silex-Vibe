@@ -13,7 +13,7 @@ Work date: 2026-11-29. This is a development record, not production certificatio
 
 ## Vibe automated checks
 
-Final automated checks: **28 suites, 180 tests passed**; Vibe typecheck, full app lint, production build, secret-signature check and whitespace validation passed. The production dependency audit reports zero known advisories for 463 dependencies after updating DOMPurify to 3.5.0 and fflate to 0.8.3. Webpack retains two size-budget warnings for the full editor engine. Reports are in `docs/benchmarks/vibe-*`. Coverage added for:
+Foundation automated checks: **28 suites, 180 tests passed**; Vibe typecheck, full app lint, production build, secret-signature check and whitespace validation passed. The production dependency audit reports zero known advisories for 463 dependencies after updating DOMPurify to 3.5.0 and fflate to 0.8.3. Webpack retains two size-budget warnings for the full editor engine. Reports are in `docs/benchmarks/vibe-*`. Coverage added for:
 
 - Versioned editable-project round trips, unknown versions, empty/oversized/deep projects and unsafe prototype keys.
 - Executable HTML, component scripts, unsafe URLs, custom headers, embedded SVG, event handlers and `srcdoc`/`srcset` rejection.
@@ -64,3 +64,11 @@ No Lighthouse 95 claim, hardware memory/latency benchmark, independent penetrati
 ## Compiled entry budgets
 
 The final entry measurements are 3,006 bytes of initial homepage JavaScript and 11,791 bytes of homepage JS + CSS; the editor loads 1,271,561 bytes of initial JS and 1,342,867 bytes of initial JS + CSS. `pnpm benchmark:bundles` records exact byte/gzip figures and enforces initial-JS development ceilings of 20 KiB for the homepage and 1,450 KiB for the editor. These are asset-size budgets, not runtime speed or Lighthouse measurements. Upstream and Vibe retain different feature sets; do not infer equivalent-feature performance improvements from the bundle totals.
+
+## Designer/sidebar refinement — latest update
+
+The current update passes **30 suites and 187 automated checks**, full app lint and the production build/typecheck. Icon coverage checks all thirteen legacy Font Awesome class names referenced by the installed engine, validates the original inline SVGs, and exercises dynamic eye-icon replacement. UI checks cover keyboard tab/rail navigation, property filtering and restoration, unchanged project serialization during control regrouping, and real responsive CSS edits through the moved spacing model. The compiled HTML has unique IDs and valid ARIA target references. The local editor returns HTTP 200. Reports are in `docs/benchmarks/designer-*`; current asset sizes are in `vibe-bundle.json`.
+
+The latest UI has **not** received a manual visual/device review. No browser/editor screenshots were driven for this change. Earlier browser observations in this document describe the foundation build and are not represented as a manual review of the new sidebars. See [the current review checklist](DESIGNER-REVIEW.md).
+
+GitHub authentication and the actual fork parent were verified with network access. The fork, origin remote, first two milestones and designer review issue now exist. Implementation changes remain local; no push, PR, hosted CI execution or cloud deployment is claimed. No dependencies were added or CSP protections relaxed for the icon fix.

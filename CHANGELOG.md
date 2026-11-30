@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Reorganized the designer into a persistent vertical tool rail and a separate content panel, with keyboard navigation and a current-page selector.
+- Split the inspector into working Style and Settings tabs; grouped native controls into Layout, Spacing, Size, Typography, Appearance and advanced positioning/effects.
+- Added property and layer search without rewriting saved project styles.
+- Replaced missing Font Awesome glyphs and toolbar/block/homepage symbols with original local SVGs; disabled the engine's blocked CDN icon stylesheet.
+- Created the Asensado/Silex-Vibe fork, configured origin, and established the first two milestones and the designer review issue. Implementation pushes await manual review.
+
 ## 0.1.0 — development foundation — 2026-11-29
 
 - Imported upstream Silex commit b159d24303b64923157ec77eaf68122a29e4ed46, preserving its AGPLv3 license and notices.

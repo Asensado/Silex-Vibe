@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-29",
+  "baseCommit": "3852a40",
+  "scope": "Designer rail, inspector organization/search, and local SVG icons",
+  "automated": {
+    "suitesPassed": 30,
+    "checksPassed": 187,
+    "typecheck": "passed as part of production build",
+    "lint": "passed",
+    "productionBuild": "passed with two existing engine-size warnings",
+    "secretSignatureCheck": "passed, limited signatures",
+    "compiledHtml": "unique IDs and ARIA targets checked",
+    "localEditorHttpStatus": 200
+  },
+  "manualReview": "pending for this latest change; no editor screenshots driven",
+  "github": {
+    "fork": "https://github.com/Asensado/Silex-Vibe",
+    "upstreamParent": "silexlabs/Silex",
+    "originConfigured": true,
+    "milestones": [
+      "https://github.com/Asensado/Silex-Vibe/milestone/1",
+      "https://github.com/Asensado/Silex-Vibe/milestone/2"
+    ],
+    "reviewIssue": "https://github.com/Asensado/Silex-Vibe/issues/1",
+    "implementationPushed": false,
+    "pullRequestOpened": false,
+    "cloudDeployed": false
+  },
+  "dependenciesChanged": false,
+  "cspWeakened": false
+}

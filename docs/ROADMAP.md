@@ -1,6 +1,6 @@
 # Development milestones
 
-These are local milestone and issue definitions. They have not been created on GitHub because repository creation/authenticated write access is not established. Copy these concrete acceptance criteria into GitHub issues after the fork is available. The complete original long-term scope is in PROJECT-BRIEF.md.
+The fork is established. The first two milestones are tracked on GitHub: [0.1.0 foundation](https://github.com/Asensado/Silex-Vibe/milestone/1) and [0.2.0 secure platform](https://github.com/Asensado/Silex-Vibe/milestone/2). The [designer/manual-review issue](https://github.com/Asensado/Silex-Vibe/issues/1) remains open. Later milestone definitions below are still local planning records. The complete original long-term scope is in PROJECT-BRIEF.md.
 
 | Milestone | State | Acceptance gates |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The homepage, shared site layout, and simple local CMS were pulled forward at th
 2. **Harden imports and isolated rendering.** Extend adversarial browser fixtures, fuzz nested component data and CSS, verify no privileged access, and design a dedicated origin before allowing custom JS. Include CSP/asset/navigation cases.
 3. **Cloud backend and ownership schema.** Implement D1 migrations, sessions, invite redemption and optimistic concurrency; prove all cross-tenant operations reject unauthorized access.
 4. **Email authentication and quotas.** Reserve send budget before delivery; random hashed single-use codes, expiry, attempt limits, resend cooldowns, anti-enumeration and recovery. Verify actual Brevo plan/account quota.
-5. **GitHub fork/CI/source offer.** Authenticate, fork, push reviewed foundation, enable private vulnerability reporting and secret scanning where available, then create these issues/milestones. Publish source for any network-accessible modified version.
+5. **GitHub CI/source offer.** The fork and initial tracking exist. Manually review the latest change, then push the foundation, enable private vulnerability reporting and secret scanning where available, and confirm hosted CI. Publish source for any network-accessible modified version.
 6. **Publishing adapters.** Extract reusable upstream production transformers; implement narrowly scoped integrations, encrypted credentials, idempotent jobs and provider-confirmed completion. Fix #1970 before enabling filesystem publishing.
 7. **Benchmark public pages and editing.** Set controlled cold/repeat/mobile Lighthouse runs, memory and interaction traces on stated hardware; establish budgets from evidence. Asset sizes alone are not responsiveness measurements.
 8. **Editor completeness.** Add custom breakpoint creation, searchable hierarchy/settings, context menus, true touch drag behavior, image cropping, navigation-link management, template selection previews and accessibility feedback. Current UI does not imply completion of every requested editor feature.

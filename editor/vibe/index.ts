@@ -1,5 +1,8 @@
 // Silex Vibe — Copyright (c) 2026 Asensado. AGPL-3.0-only.
 import './styles.scss'
+import './ui/workspace.scss'
+import { iconMarkup, installIcons, IconName } from './ui/icons'
+import { bindInspectorTabs, bindPropertySearch, bindRailKeyboard, configureInspector } from './ui/inspector'
 import grapesjs, { Component, Editor, ProjectData } from 'grapesjs'
 import basicBlocks from 'grapesjs-blocks-basic'
 import forms from 'grapesjs-plugin-forms'
@@ -28,6 +31,7 @@ let pendingSave: Promise<void> | undefined
 let saveTimer: ReturnType<typeof setTimeout>
 let previewToken: string | undefined
 let noticeTimer: ReturnType<typeof setTimeout>
+let propertySearch: ReturnType<typeof bindPropertySearch> | undefined
 const modal = $<HTMLDialogElement>('modal')
 const preview = $<HTMLDialogElement>('preview-dialog')
 
@@ -197,6 +201,13 @@ async function showProjects() {
   }
 }
 function renderPages() {
+  const pageSelect = $<HTMLSelectElement>('current-page')
+  pageSelect.replaceChildren()
+  editor.Pages.getAll().forEach(page => {
+    const option = element('option', page.getName() || 'Untitled page')
+    option.value = page.getId(); option.selected = page === editor.Pages.getSelected(); pageSelect.append(option)
+  })
+  renderLayerSearch()
   $('pages-list').replaceChildren()
   editor.Pages.getAll().forEach((page, index) => {
     const row = element('div', undefined, 'item-row')
@@ -279,13 +290,20 @@ function togglePanel(side: 'left' | 'right', open?: boolean) {
   }
   document.body.classList.toggle(`${side}-closed`, !isOpen)
   $(`toggle-${side}`).setAttribute('aria-expanded', String(isOpen))
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach(button => button.setAttribute('aria-expanded', String(button.getAttribute('aria-pressed') === 'true' && !document.body.classList.contains('left-closed'))))
   editor.refresh()
   fitCanvas()
 }
 function updateSelection() {
   const selected = editor.getSelected()
   const editable = !!selected && selected !== editor.getWrapper()
-  $('selection-name').textContent = selected?.getName() || 'Select an element'
+  $('selection-name').textContent = selected?.getName() || 'No selection'
+  $('selection-tag').textContent = selected ? String(selected.get('tagName') || 'body') : 'Element'
+  $('inspector-empty').hidden = Boolean(selected)
+  $('inspector-content').hidden = !selected
+  const device = editor.Devices.getSelected()
+  $('inspector-breakpoint').textContent = device?.get('widthMedia') ? `Overrides ≤ ${device.get('widthMedia')}` : 'Base styles'
+  propertySearch?.refresh()
   $('selection-help').textContent = editor.Pages.getSelected()?.get('vibeCmsEntryId') ? 'CMS detail page. Edit its content in CMS; the header and footer remain shared.' : selected ? 'Edit styles below. Double-click text on the canvas to write.' : 'Click the canvas or choose a layer.'
   $<HTMLButtonElement>('duplicate').disabled = !editable || selected?.get('copyable') === false
   $<HTMLButtonElement>('delete').disabled = !editable || selected?.get('removable') === false
@@ -301,11 +319,41 @@ function updateSelection() {
 function showTab(tab: string) {
   document.querySelectorAll<HTMLElement>('[data-pane]').forEach(pane => pane.hidden = pane.dataset.pane !== tab)
   document.querySelectorAll<HTMLElement>('[data-tab]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.tab === tab)))
+  const names: Record<string, string> = { blocks: 'Add elements', pages: 'Pages', layers: 'Navigator', components: 'Components', assets: 'Assets', cms: 'Content collections', site: 'Site settings' }
+  $('panel-title').textContent = names[tab] || 'Design tools'
   togglePanel('left', true)
+  if (tab === 'layers') renderLayerSearch()
   if (tab === 'pages') renderPages()
   if (tab === 'components') renderComponents()
   if (tab === 'assets') renderAssets()
   if (tab === 'cms') renderCms()
+}
+function renderLayerSearch() {
+  if (!editor) return
+  const query = $<HTMLInputElement>('layer-search').value.trim().toLowerCase()
+  const results = $('layer-results')
+  results.replaceChildren(); results.hidden = !query; $('layers').hidden = Boolean(query)
+  if (!query) return
+  let visited = 0
+  let matched = 0
+  const walk = (component: Component, path: string[]) => {
+    if (++visited > 10000) return
+    const name = component.getName()
+    const text = `${name} ${component.getId()} ${component.get('tagName')} ${component.get('content') || ''}`.toLowerCase()
+    if (component.get('type') !== 'textnode' && text.includes(query)) {
+      if (++matched <= 100) {
+        const result = button(name, () => { editor.select(component); closeMobilePanels() })
+        result.className = 'layer-result'
+        result.append(element('small', [...path, String(component.get('tagName') || 'element')].join(' / ')))
+        results.append(result)
+      }
+    }
+    component.components().forEach(child => { if (visited < 10000) walk(child, [...path, name]) })
+  }
+  const root = editor.getWrapper()
+  if (root) walk(root, [])
+  const message = !matched ? 'No matching elements on this page.' : matched > 100 ? 'Showing the first 100 matching elements.' : `${matched} matching ${matched === 1 ? 'element' : 'elements'} on this page.`
+  results.prepend(element('p', visited >= 10000 ? `${message} Search is limited to the first 10,000 elements.` : message, 'search-status'))
 }
 function pageOutput(index: number): string { return renderPage(editor, index, current.name) }
 function renderPreview(index: number) {
@@ -505,12 +553,27 @@ function bindControls() {
     const source = element('a', 'Upstream source and credits')
     source.href = 'https://github.com/silexlabs/Silex'; source.target = '_blank'; source.rel = 'noopener noreferrer'; body.append(source)
   })
-  document.querySelectorAll<HTMLElement>('[data-tab]').forEach(btn => action(btn, () => showTab(btn.dataset.tab!)))
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach(btn => action(btn, () => {
+    if (btn.getAttribute('aria-pressed') === 'true' && !document.body.classList.contains('left-closed')) togglePanel('left', false)
+    else showTab(btn.dataset.tab!)
+  }))
+  action($('close-left'), () => { togglePanel('left', false); document.querySelector<HTMLButtonElement>('[data-tab][aria-pressed="true"]')?.focus() })
+  action($('select-body'), () => editor.select(editor.getWrapper()))
+  action($('open-navigator'), () => showTab('layers'))
+  bindInspectorTabs($('right-panel'))
+  bindRailKeyboard(document.querySelector<HTMLElement>('.tool-tabs')!)
+  propertySearch = bindPropertySearch(editor, $<HTMLInputElement>('style-search'), $('styles'), $('style-search-status'))
+  $<HTMLInputElement>('layer-search').addEventListener('input', renderLayerSearch)
+  $<HTMLSelectElement>('current-page').onchange = event => {
+    const page = editor.Pages.get((event.target as HTMLSelectElement).value)
+    if (page) { editor.Pages.select(page); closeMobilePanels() }
+  }
   $<HTMLSelectElement>('zoom').onchange = fitCanvas
   window.addEventListener('resize', fitCanvas)
-  editor.on('device:select', fitCanvas)
+  editor.on('device:select', () => { fitCanvas(); updateSelection() })
+  matchMedia('(max-width:760px)').addEventListener('change', event => { if (event.matches) closeMobilePanels(); fitCanvas() })
   $<HTMLSelectElement>('device').onchange = event => editor.setDevice((event.target as HTMLSelectElement).value)
-  $<HTMLSelectElement>('mode').onchange = event => { document.body.dataset.mode = (event.target as HTMLSelectElement).value; notify('The same project is used in both modes. All styles are preserved.') }
+  $<HTMLSelectElement>('mode').onchange = event => { document.body.dataset.mode = (event.target as HTMLSelectElement).value; propertySearch?.refresh(); notify('The same project is used in both modes. All styles are preserved.') }
   $<HTMLInputElement>('block-search').oninput = event => {
     const query = (event.target as HTMLInputElement).value.toLowerCase().trim()
     editor.Blocks.render(editor.Blocks.getAll().filter(block => String(block.getLabel()).toLowerCase().includes(query)))
@@ -558,7 +621,7 @@ function bindControls() {
     const resize = (width: number) => {
       const next = Math.max(min, Math.min(420, width))
       document.documentElement.style.setProperty(`--${side}-width`, `${next}px`)
-      handle.setAttribute('aria-valuenow', String(next)); editor.refresh()
+      handle.setAttribute('aria-valuenow', String(next)); editor.refresh(); fitCanvas()
     }
     handle.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); resize(Number(handle.getAttribute('aria-valuenow')) + (event.key === 'ArrowRight' ? 16 : -16) * (side === 'left' ? 1 : -1)) }
@@ -574,14 +637,15 @@ function bindControls() {
   }
 }
 async function start() {
+  const disposeIcons = installIcons(document.body)
   document.body.dataset.mode = 'guided'
   try { document.documentElement.dataset.theme = localStorage.getItem('silex-vibe-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') } catch { /* optional preference */ }
   editor = grapesjs.init({
     container: '#gjs', height: '100%', width: 'auto', storageManager: false, telemetry: false,
-    panels: { defaults: [] }, jsInHtml: false,
+    panels: { defaults: [] }, jsInHtml: false, cssIcons: '',
     parser: { optionsHtml: { allowScripts: false, allowUnsafeAttr: false, allowUnsafeAttrValue: false } },
     canvas: { allowExternalDrop: false, frameContent: '<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'none\'; style-src \'unsafe-inline\'; img-src data: https:; media-src https:; font-src https:; form-action \'none\'; base-uri \'none\'"></head><body></body></html>' },
-    i18n: { locale: 'en', messages: { en: { styleManager: { sectors: { general: 'Layout', dimension: 'Size & spacing', typography: 'Typography', decorations: 'Appearance', flex: 'Flex & grid', position: 'Position & overflow', extra: 'Effects' } } } } },
+    i18n: { locale: 'en', messages: { en: { styleManager: { sectors: { general: 'Layout', dimension: 'Size', typography: 'Typography', decorations: 'Appearance', flex: 'Flex & grid', position: 'Position & overflow', extra: 'Effects' } } } } },
     deviceManager: { devices: [{ id: 'desktop', name: 'Desktop', width: '1280px' }, { id: 'tablet', name: 'Tablet', width: '768px', widthMedia: '991px' }, { id: 'mobile', name: 'Mobile', width: '390px', widthMedia: '767px' }, { id: 'reflow', name: 'Reflow', width: '320px', widthMedia: '375px' }] },
     blockManager: { appendTo: '#blocks', appendOnClick: (block) => { insert(block.getContent() as string); closeMobilePanels() } },
     layerManager: { appendTo: '#layers' }, traitManager: { appendTo: '#traits' }, selectorManager: { appendTo: '#selectors' },
@@ -604,6 +668,8 @@ async function start() {
     ],
     pluginsOpts: { [basicBlocks.toString()]: { blocks: ['text', 'image', 'link', 'video'], category: 'Elements' }, [forms.toString()]: { blocks: ['form', 'input', 'textarea', 'select', 'button', 'label', 'checkbox', 'radio'] } },
   })
+  editor.on('load', () => { configureInspector(editor); updateSelection() })
+  editor.on('destroy', () => { disposeIcons(); propertySearch?.dispose() })
   const accessibleBlocks = () => {
     document.querySelectorAll<HTMLElement>('#blocks .gjs-block').forEach(block => {
       // Use GrapesJS's own mouse sorter instead of native HTML dragging across iframes.
@@ -630,10 +696,17 @@ async function start() {
   editor.Blocks.add('heading', { label: 'Heading', category: 'Elements', content: '<h2>Your heading</h2>' })
   editor.Blocks.add('divider', { label: 'Divider', category: 'Elements', content: '<hr>' })
   editor.Blocks.add('list', { label: 'List', category: 'Elements', content: '<ul><li>First item</li><li>Second item</li></ul>' })
+  const blockIcons: Record<string, IconName> = { text: 'text', heading: 'heading', image: 'image', video: 'video', link: 'link', container: 'square', divider: 'section', list: 'list', navigation: 'list', hero: 'section', cards: 'grid', footer: 'section' }
+  editor.Blocks.getAll().forEach(block => block.set('media', iconMarkup(blockIcons[block.getId()] || 'form')))
   editor.on('update', changed)
   editor.on('component:selected component:deselected undo redo', updateSelection)
   editor.on('page:select', renderPages)
   editor.on('asset:add asset:remove', renderAssets)
+  let layerRefresh: ReturnType<typeof setTimeout>
+  editor.on('component:add component:remove component:update', () => {
+    if ($<HTMLInputElement>('layer-search').value) { clearTimeout(layerRefresh); layerRefresh = setTimeout(renderLayerSearch, 80) }
+  })
+  editor.on('destroy', () => clearTimeout(layerRefresh))
   cms = new LocalCms(editor)
   editor.on('vibe:cms:change', () => { changed(); renderPages(); renderCms() })
   bindControls()
@@ -653,6 +726,8 @@ async function start() {
   if (matchMedia('(max-width:760px)').matches) { editor.setDevice('Mobile'); $<HTMLSelectElement>('device').value = 'Mobile' }
   fitCanvas()
   closeMobilePanels()
+  if (matchMedia('(min-width:761px) and (max-width:1100px)').matches) togglePanel('left', false)
+  updateSelection()
   // Reject dangerous URLs entered through ordinary trait controls as well as imports.
   editor.on('component:update:attributes', (component: Component) => {
     const attributes = component.getAttributes()
