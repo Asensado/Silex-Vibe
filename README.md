@@ -1,8 +1,8 @@
 # Silex Vibe
 
-A free, open-source visual website builder with a Webflow-inspired workspace, shared layouts, a simple CMS, and portable exports. Maintained by **Asensado**, based on [Silex](https://github.com/silexlabs/Silex) by lexoyo and Silex Labs. **0.1.0-alpha.1 is an early local edition, not the production multi-user platform.**
+A free, open-source visual website builder with a Webflow-inspired workspace, shared layouts, a simple CMS, and portable exports. Maintained by **Asensado**, based on [Silex](https://github.com/silexlabs/Silex) by lexoyo and Silex Labs. **0.1.0-alpha.2 is an early local edition, not the production multi-user platform.**
 
-[Download and release notes](https://github.com/Asensado/Silex-Vibe/releases/tag/v0.1.0-alpha.1).
+[Download and release notes](https://github.com/Asensado/Silex-Vibe/releases/tag/v0.1.0-alpha.2).
 
 Silex Vibe keeps the upstream GrapesJS editing engine. No subscriptions, paywalled features, telemetry, AI integrations, or proprietary website runtime are included in the Vibe browser entry point.
 

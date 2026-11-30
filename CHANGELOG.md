@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.0-alpha.2 — Cloudflare editor routing fix — 2026-11-29
+
+- Removed the /editor-to-/editor.html rewrite, which conflicts with Cloudflare Pages HTML canonicalization and causes a redirect loop. Pages now serves the editor through its native extensionless route.
+- Updated interface version and corresponding-source links for the replacement package.
+
 ## 0.1.0-alpha.1 — local edition public preview — 2026-11-29
 
 - Added direct links to the corresponding Vibe release source from the homepage and editor, preserving upstream attribution.

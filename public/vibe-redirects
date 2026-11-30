@@ -1,2 +1,2 @@
-/editor /editor.html 200
-/editor/ /editor.html 200
+# Cloudflare Pages serves editor.html at /editor automatically.
+# Do not rewrite /editor to /editor.html: Pages canonicalizes it back, causing a loop.

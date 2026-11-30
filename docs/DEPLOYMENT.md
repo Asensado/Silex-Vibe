@@ -23,9 +23,13 @@ Do not blindly replace an existing origin or push to upstream. For a fresh insta
 
 The fork has [foundation](https://github.com/Asensado/Silex-Vibe/milestone/1) and [secure platform](https://github.com/Asensado/Silex-Vibe/milestone/2) milestones, plus a [designer issue](https://github.com/Asensado/Silex-Vibe/issues/1). The local foundation is published; no production deployment or upstream pull request is claimed.
 
+## Cloudflare editor redirect fix
+
+Use release `v0.1.0-alpha.2` or later. The first alpha included an unnecessary `/editor /editor.html 200` rule that conflicts with Pages HTML canonicalization and redirects `/editor` to itself. The replacement relies on native Pages route matching. In the existing Pages project, create a new **Production** deployment and upload the complete replacement web ZIP. No project deletion or account change is needed.
+
 ## Compiled alpha download
 
-The `v0.1.0-alpha.1` GitHub release includes `silex-vibe-v0.1.0-alpha.1-web.zip`, containing the built application at the archive root, and `SHA256SUMS.txt`. This is ready for a static host; GitHub's automatic Source code ZIP is the source checkout and requires building.
+The `v0.1.0-alpha.2` GitHub release includes `silex-vibe-v0.1.0-alpha.2-web.zip`, containing the built application at the archive root, and `SHA256SUMS.txt`. This is ready for a static host; GitHub's automatic Source code ZIP is the source checkout and requires building.
 
 For a first preview without build settings: create a Cloudflare Pages Direct Upload project, choose the compiled web ZIP, and deploy. The ZIP includes `_headers` and `_redirects`. Direct Upload does not automatically publish GitHub pushes; upload later builds, configure CI deployment, or create a separate Git-integrated project later. No provider deployment is claimed by this documentation.
 
@@ -36,7 +40,7 @@ After account access is established and reviewed:
 1. Build locally using Node 24/pnpm 10.34.4; run the documented checks.
 2. Use an existing Cloudflare **Free** account and Pages project. Review account billing first. Do not enable Workers Paid, R2 or automatic paid services.
 3. Either connect the fork (build command `pnpm build`, output `dist/vibe`) with Node 24 configured, or upload an already-built `dist/vibe` through the provider's supported direct-upload workflow.
-4. Preserve `_headers` and `_redirects` (the `/editor` route maps to `editor.html`). The static dev server's security headers and Pages headers are intentionally consistent. HTTPS must be used in production.
+4. Preserve `_headers` and `_redirects` (Pages natively serves `editor.html` at `/editor`; do not add an HTML rewrite). The static dev server's security headers and Pages headers are intentionally consistent. HTTPS must be used in production.
 5. Restrict preview access with an existing approved access solution if required; this source has no invitation gate. Do not describe a publicly accessible local editor as an authenticated beta.
 6. Verify the provider's deployment result and URL, then exercise actual saving, imports, preview and exports on that exact origin. Browser-local projects do not automatically move between localhost and hosted origins.
 7. Publish corresponding source for the exact deployed version with its lockfile/build instructions and an obvious source link. The alpha homepage and editor link to the corresponding Vibe release tag and preserve upstream attribution; update these links for subsequent release tags.
