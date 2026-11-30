@@ -1,0 +1,44 @@
+
+> @asensado/silex-vibe@0.1.0 build /home/gabrielbuena/Documents/ChatGPT/Silex Vibe
+> node scripts/build-vibe.mjs
+
+assets by status 1.22 MiB [cached] 7 assets
+assets by path . 91.2 KiB
+  asset js/main.d0849e4f.js 78 KiB [emitted] [immutable] [minimized] (name: main)
+  asset editor.html 7.04 KiB [emitted] [compared for emit] [minimized]
+  asset index.html 6.14 KiB [compared for emit] [minimized]
+Entrypoint main [big] 1.28 MiB = js/runtime.94116d6a.js 2.81 KiB js/editor-engine.21a13619.js 1.08 MiB js/568.dd9ede8c.js 53.8 KiB css/main.6db55c31.css 69.6 KiB js/main.d0849e4f.js 78 KiB
+Entrypoint home 11.5 KiB = js/runtime.94116d6a.js 2.81 KiB css/home.e64a51c9.css 8.58 KiB js/home.220c9596.js 131 bytes
+orphan modules 191 KiB (javascript) 1.76 KiB (runtime) [orphan] 35 modules
+runtime modules 7.35 KiB 13 modules
+cacheable modules 3.04 MiB (javascript) 80.4 KiB (css/mini-extract)
+  javascript modules 3.04 MiB
+    modules by path ./node_modules/.pnpm/ 2.89 MiB
+      modules by path ./node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/ 7.34 KiB
+        ./node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/lit-html.js 7.14 KiB [built] [code generated]
+        ./node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directives/map.js 212 bytes [built] [code generated]
+      + 5 modules
+    modules by path ./editor/vibe/*.ts 146 KiB
+      ./editor/vibe/index.ts + 15 modules 146 KiB [built] [code generated]
+      ./editor/vibe/home.ts 84 bytes [built] [code generated]
+  modules by path ./editor/vibe/*.scss 80.4 KiB
+    css ./node_modules/.pnpm/css-loader@7.1.5_webpack@5.112.2/node_modules/css-loader/dist/cjs.js!./node_modules/.pnpm/sass-loader@17.1.0_sass@1.108.1_webpack@5.112.2/node_modules/sass-loader/dist/cjs/index.js??ruleSet[1].rules[1].use[2]!./editor/vibe/styles.scss 71.8 KiB [built] [code generated]
+    css ./node_modules/.pnpm/css-loader@7.1.5_webpack@5.112.2/node_modules/css-loader/dist/cjs.js!./node_modules/.pnpm/sass-loader@17.1.0_sass@1.108.1_webpack@5.112.2/node_modules/sass-loader/dist/cjs/index.js??ruleSet[1].rules[1].use[2]!./editor/vibe/home.scss 8.57 KiB [built] [code generated]
+
+WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets:
+  js/editor-engine.21a13619.js (1.08 MiB)
+    Largest modules: ./node_modules/.pnpm/grapesjs@0.23.9/node_modules/grapesjs/dist/grapes.mjs (2.7 MiB)
+
+WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  main (1.28 MiB)
+      js/runtime.94116d6a.js
+      js/editor-engine.21a13619.js
+      js/568.dd9ede8c.js
+      css/main.6db55c31.css
+      js/main.d0849e4f.js
+
+webpack 5.112.2 compiled with 2 warnings in 35879 ms
+Silex Vibe built in dist/vibe/.

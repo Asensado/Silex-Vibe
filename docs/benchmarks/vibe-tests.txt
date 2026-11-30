@@ -1,0 +1,27 @@
+
+> @asensado/silex-vibe@0.1.0 test /home/gabrielbuena/Documents/ChatGPT/Silex Vibe
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand
+
+ts-jest[config] (WARN)
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/tsconfig.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+
+(node:17) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/en.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/fr.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/en.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/fr.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+ts-jest[config] (WARN)
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/tsconfig.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+
+(node:17) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will be removed. Use fs.rm(path, { recursive: true }) instead
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/en.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/fr.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/en.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+Jest: importing JSON without an import attribute is deprecated and will be a hard error in the next major. Update the import of "/home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/locales/fr.json" (from /home/gabrielbuena/Documents/ChatGPT/Silex Vibe/editor/i18n/index.ts): use `with { type: 'json' }` for static imports, or pass `{ with: { type: 'json' } }` as the second argument to dynamic `import()`.
+
+Test Suites: 28 passed, 28 total
+Tests:       180 passed, 180 total
+Snapshots:   0 total
+Time:        28.181 s
+Ran all test suites in 2 projects.

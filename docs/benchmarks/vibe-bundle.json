@@ -1,0 +1,59 @@
+{
+  "note": "Compiled entry asset sizes. Different retained feature sets make upstream comparisons non-equivalent. No runtime-performance claim.",
+  "measurements": {
+    "index.html": {
+      "htmlBytes": 6288,
+      "initialJavaScriptBytes": 3006,
+      "initialAssetBytes": 11791,
+      "files": [
+        {
+          "path": "css/home.e64a51c9.css",
+          "bytes": 8785,
+          "gzipBytes": 2417
+        },
+        {
+          "path": "js/runtime.94116d6a.js",
+          "bytes": 2875,
+          "gzipBytes": 1455
+        },
+        {
+          "path": "js/home.220c9596.js",
+          "bytes": 131,
+          "gzipBytes": 116
+        }
+      ]
+    },
+    "editor.html": {
+      "htmlBytes": 7208,
+      "initialJavaScriptBytes": 1271561,
+      "initialAssetBytes": 1342867,
+      "files": [
+        {
+          "path": "css/main.6db55c31.css",
+          "bytes": 71306,
+          "gzipBytes": 14960
+        },
+        {
+          "path": "js/runtime.94116d6a.js",
+          "bytes": 2875,
+          "gzipBytes": 1455
+        },
+        {
+          "path": "js/editor-engine.21a13619.js",
+          "bytes": 1133695,
+          "gzipBytes": 291792
+        },
+        {
+          "path": "js/568.dd9ede8c.js",
+          "bytes": 55129,
+          "gzipBytes": 19616
+        },
+        {
+          "path": "js/main.d0849e4f.js",
+          "bytes": 79862,
+          "gzipBytes": 23195
+        }
+      ]
+    }
+  }
+}

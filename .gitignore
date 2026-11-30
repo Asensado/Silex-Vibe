@@ -26,3 +26,11 @@ dist/
 agent/
 trash/
 target-deps/
+
+# Vibe secrets and local artifacts
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+*.silex.json
+website.zip

@@ -112,9 +112,9 @@ export class ClientConfig extends Config {
 
   /**
    * Google fonts API key, see this doc to get an API key: https://developers.google.com/fonts/docs/developer_api#APIKey
-   * @default Test key for local dev
+   * @default No embedded API credential; configure explicitly if needed
    */
-  fontsApiKey = 'AIzaSyAdJTYSLPlKz4w5Iqyy-JAF2o8uQKd1FKc'
+  fontsApiKey = ''
 
   /**
    * Google fonts server or a free privacy-friendly drop-in replacement for Google Fonts or a proxy server to speed up the load and protect privacy

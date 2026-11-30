@@ -1,0 +1,33 @@
+{
+  "upstreamCommit": "b159d24303b64923157ec77eaf68122a29e4ed46",
+  "node": "24.22.3",
+  "pnpm": "10.34.4",
+  "files": [
+    {
+      "path": "dist/client/silex.js",
+      "bytes": 988,
+      "gzipBytes": 585
+    },
+    {
+      "path": "dist/client/js/main.js",
+      "bytes": 1905658,
+      "gzipBytes": 497347
+    },
+    {
+      "path": "dist/client/js/main.cd56fdcc.js",
+      "bytes": 1905870,
+      "gzipBytes": 497103
+    },
+    {
+      "path": "dist/client/css/admin.0bf55f97.css",
+      "bytes": 114247,
+      "gzipBytes": 21280
+    },
+    {
+      "path": "dist/client/css/all.min.css",
+      "bytes": 90336,
+      "gzipBytes": 22303
+    }
+  ],
+  "note": "Compiled asset sizes only; no Lighthouse, mobile hardware, memory or latency measurements."
+}

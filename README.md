@@ -1,164 +1,57 @@
-[![Stars](https://img.shields.io/github/stars/silexlabs/Silex?colorA=2c2837&colorB=c9cbff&style=for-the-badge&logo=starship)](https://github.com/silexlabs/Silex/stargazers)
-[![Issues](https://img.shields.io/github/issues-raw/silexlabs/Silex?colorA=2c2837&colorB=f2cdcd&style=for-the-badge&logo=starship)](https://github.com/silexlabs/Silex/issues)
-[![License](https://img.shields.io/github/license/silexlabs/Silex?colorA=2c2837&colorB=b5e8e0&style=for-the-badge&logo=starship)](https://github.com/silexlabs/Silex/blob/main/LICENSE)
-[![Good first issues](https://img.shields.io/github/issues/silexlabs/Silex/good%20first%20issue?colorA=2c2837&colorB=a6e3a1&style=for-the-badge&logo=starship&label=good%20first%20issues)](https://github.com/silexlabs/Silex/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+# Silex Vibe
 
-# Silex — the visual builder for static sites
+A free, open-source visual website builder maintained by **Asensado**, based on [Silex](https://github.com/silexlabs/Silex) by lexoyo and Silex Labs. **0.1.0 is an early local development foundation, not the production multi-user platform.**
 
-The web belongs to everyone. Silex is a free/libre visual website builder — no lock-in, no subscription, no tracking. Design visually, export clean HTML/CSS, host anywhere.
+Silex Vibe keeps the upstream GrapesJS editing engine. No subscriptions, paywalled features, telemetry, AI integrations, or proprietary website runtime are included in the Vibe browser entry point.
 
-**[Try Silex online](https://v3.silex.me/)** | **[Documentation](https://docs.silex.me)** | **[Download the desktop app](https://www.silex.me/download/)** | **[Manifesto](https://www.silex.me/manifesto/)**
+## Run locally
 
-![Silex UI](https://www.silex.me/img/HJKUdOfC5N-2400.webp)
-
-## Why Silex?
-
-Most no-code tools lock you in: proprietary formats, forced hosting, subscriptions. Silex is different.
-
-- **Your data is yours** — standard HTML/CSS output, export everything, host anywhere, leave anytime
-- **Real web skills** — everything you learn in Silex (HTML, CSS, JAMstack) is transferable knowledge
-- **Community-owned** — maintained by [Silex Labs](https://www.silexlabs.org/), a non-profit recognized as being of general interest. No investors, no exit strategy, [transparent finances](https://opencollective.com/silex)
-- **Free forever** — always free software (AGPL), all features included, no premium tier
-
-> _"The only open source alternative to Webflow."_ — _"The most powerful and graphically precise website builder that I have experienced."_
-
-## Who is Silex for?
-
-- **Web agencies** — visual workflow, static output, scale client work without scaling your team
-- **WordPress developers** — visual frontend, content from WP via GraphQL, ditch the theme layer
-- **Freelance webdesigners** — create client sites without code, export standard HTML, host anywhere
-- **No-code developers** — go beyond Wix/Squarespace with full CSS control and no vendor lock-in
-
-## Features
-
-- **[GrapesJS](https://github.com/GrapesJS/grapesjs)-based visual editor** — drag-and-drop page building with HTML, CSS, and JS editors
-- **Static HTML output** — fast, secure, easy to host anywhere
-- **CMS integration** — bind components to WordPress, Strapi, Squidex, or any GraphQL API
-- **[11ty](https://www.11ty.dev/) compatible** — generate static sites from Silex templates, deploy with CI/CD
-- **Desktop app (alpha)** — work offline, no account needed, AI-ready with built-in [MCP server](#ai--vibe-coding). Built with [Tauri](https://tauri.app/) for Windows, macOS, Linux. [Download it](https://www.silex.me/download/) or [follow progress](https://roadmap.silex.me/posts/3/silex-desktop).
-- **Plugin system** — extend with server and client plugins in JS/TS
-- **SEO tools** — meta tags, Open Graph, per-page settings
-- **Self-hosting** — Docker, Node.js, or one-click deploy on [CapRover](https://caprover.com/)
-
-## Quick start
-
-**Use it online** — **[v3.silex.me](https://v3.silex.me/)** (free, requires a GitLab account for storage)
-
-**Desktop app (alpha)** — [download for Windows, macOS or Linux](https://www.silex.me/download/). Work offline, no account needed.
-
-## Contribute
+Use Node.js 24 and pnpm 10.34.4:
 
 ```sh
-git clone --recurse-submodules https://github.com/silexlabs/Silex.git
-cd Silex
-pnpm install && pnpm build && pnpm start
+npm install --global pnpm@10.34.4
+pnpm install --filter @asensado/silex-vibe --frozen-lockfile
+pnpm build
+pnpm start
 ```
 
-Then open [http://localhost:6805](http://localhost:6805). For Docker and production setups, see the [self-hosting guide](https://docs.silex.me). To work on the desktop app, see [desktop/README.md](desktop/README.md).
+Open **http://127.0.0.1:6805** for the homepage, or **http://127.0.0.1:6805/editor** for the workspace. The development server binds to loopback and serves `dist/vibe`; it does not expose the retained Express API. Rebuild and refresh after source edits. Do not use the old Dockerfile as a Vibe production deployment.
 
-Useful links to get you contributing fast:
+## Implemented in the local edition
 
-- **[Good first issues](https://github.com/silexlabs/Silex/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** — start here
-- **[Contributing guide](./CONTRIBUTING.md)** — coding standards, PR process, discuss-first rule
-- **[Community forums](https://community.silex.me)** — ask questions, share ideas
-- **[Chat](https://short.silex.me/chat)** — quick help
-- **[Bug reports](https://github.com/silexlabs/Silex/issues)**
-- **[AI-assisted coding](AGENTS.md)** — setup guide for Claude Code, Cursor, opencode, etc.
+- A separate responsive homepage with starter-template links, honest release status and a future community-template roadmap.
+- Real GrapesJS canvas, inline text editing, nesting, layers, selection, duplication, deletion, undo and redo.
+- Tap-to-insert alternative to dragging; ready-made responsive sections and a studio starter.
+- Multi-page projects, page titles, responsive viewports down to 320px, styling, classes, Flexbox and Grid controls.
+- Guided and advanced controls over the same editable project data.
+- Reusable linked components through GrapesJS symbols, including shared site headers and footers on every page.
+- A simple local CMS: collections, entries, drafts, bound collection lists and generated static detail pages.
+- Local raster image import, alt-text traits, editable project JSON and static website ZIP export.
+- IndexedDB autosaving with atomic revision checks, conflict errors and twenty recovery snapshots.
+- Resizable/collapsible desktop panels, mobile overlays, light/dark theme and keyboard controls.
+- Script-disabled canvas, isolated preview with constrained page navigation, import size/complexity checks and executable-content rejection.
 
-## AI / Vibe coding
+Use **Export editable project** for an independent backup. Browser storage is device-specific and can be cleared or evicted. The ZIP includes an editable project file; keep that file private rather than publishing it alongside public HTML. Remote image URLs stay external dependencies. CMS text fields are plain text. CMS changes create recovery checkpoints and reset canvas undo; use recovery history to restore content. Generated detail content is edited through CMS, while its header/footer remain shared. Draft content remains in editable project backups; do not publish those files. Forms need an external backend to deliver submissions.
 
-> Design websites with AI — open, local, yours. [Learn more](https://www.silex.me/ai/)
+## Release boundaries
 
-The upcoming Silex Desktop app will let you create and transform sites through prompts: describe what you want, see it built live, refine the design in real time, publish clean HTML/CSS anywhere.
+Account authentication, invitations, Brevo, Google OAuth, hosted dashboards, `/asensado/admin`, D1/R2 storage, provider monitoring, GitHub/Cloudflare connections, and direct publishing are **not implemented**. No provider status is simulated. Custom JavaScript, executable embeds and custom frame headers are rejected in this release; a separate-origin architecture is required before enabling them. Native upstream project files are not yet interchangeable with the versioned Vibe wrapper; do not overwrite originals.
 
-Silex uses [MCP](https://modelcontextprotocol.io/) (Model Context Protocol), an open standard — so you choose your AI. Run a local model with [Ollama](https://ollama.com/) for full privacy, or use any MCP-compatible tool: [OpenCode](https://opencode.ai/), [Goose](https://goose-docs.ai/), Claude Code, etc. The MCP server is optimized for small local models (7B+).
+Cloud deployment and GitHub fork creation have not been claimed or configured. The planned repository address in package metadata is a destination, not evidence that it exists.
 
-See the [vibe coding roadmap](https://roadmap.silex.me/posts/65/vibe-coding-with-silex-desktop) for what's coming (prompt library, examples cookbook, best practices guide — contributions welcome).
+## Verify
 
-### MCP setup (for developers)
-
-Once Silex Desktop is running, connect your AI tool to:
-
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test --runInBand
+pnpm build
 ```
-http://localhost:6807/mcp
-```
 
-**[OpenCode](https://opencode.ai/)** — add an MCP server in your [config file](https://opencode.ai/docs/mcp-servers) with URL `http://localhost:6807/mcp`.
+See [validation](docs/VALIDATION.md) for actual results and limitations, [development](docs/DEVELOPMENT.md), [architecture](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), [upstream inspection](docs/UPSTREAM-INSPECTION.md), [roadmap](docs/ROADMAP.md), [security](SECURITY.md), and [changelog](CHANGELOG.md). The original brief is preserved in [PROJECT-BRIEF.md](docs/PROJECT-BRIEF.md).
 
-**[Goose](https://goose-docs.ai/)** — add a remote server in your [profile config](https://goose-docs.ai/docs/getting-started/using-extensions#remote-extensions-over-streamable-http) with endpoint `http://localhost:6807/mcp`.
+## License and attribution
 
-**Claude Code** — `claude mcp add --transport http silex http://localhost:6807/mcp`
+[GNU AGPL version 3 only](LICENSE). Upstream copyright notices and source remain intact. Changes to Silex Vibe are Copyright © 2026 Asensado. Silex Vibe is a distinct project, not an official Silex release. Modified AGPL software made available over a network must offer users its corresponding source; deployment operators must publish the exact source, build inputs and modifications for their running version. Dependencies retain their own licenses.
 
-**Any other MCP client** — use a Streamable HTTP transport pointed at the same URL.
-
-## Contributors
-
-Silex is the work of contributors from all over the world. This project is maintained by [Alex Hoyau](https://lexoyo.me) and owned by the non-profit [Silex Labs](https://www.silexlabs.org/)
-
-<!-- Auto generated contributors -->
-
-**2026** — [Alex Hoyau](https://github.com/lexoyo), [Mittal Singh](https://github.com/Mittalnew), [Peter Bouda](https://github.com/pbouda), [SRC-Saif Ullah Jafri](https://github.com/Saifjafri212213), [Giri N S](https://github.com/girinataraj), [vict0r](https://github.com/HQCuong), [Sparsh Maurya](https://github.com/SparshM07), [Sparshm786](https://github.com/Sparshm786), [DangTAnh](https://github.com/DangTAnh), [Arnav Singh](https://github.com/arnavsingh0418), [Ankit Sharma](https://github.com/ankit22sharma), [ZhangXiao](https://github.com/XiaoZ-0218), [Mohammed Shoaib Choudry](https://github.com/DevShoaib78), [Musfiqur Rahman Saimon](https://github.com/britsync07-prog), [mikemikimike](https://github.com/mikemikimike), [mdsaimon1232](https://github.com/mdsaimon1), [Ayush Dubey](https://github.com/ayush2115), [Aysajan Eziz](https://github.com/AysajanE), [JE4NVRG](https://github.com/JE4NVRG), [KozakLordOfMatrix](https://github.com/MatrixNeoKozak), [pupuking723](https://github.com/pupuking723), [Ola Mohamed](https://github.com/ola-a11y), [Syed Ishmum Ahnaf](https://github.com/SyedIshmumAhnaf), [Wassim Triki](https://github.com/wassim-triki)
-
-**2025** — [Alex Hoyau](https://github.com/lexoyo), [Mazen Kamal](https://github.com/Mazen050), [Piotr Golebiewski](https://github.com/ioleo), [oliviermgx](https://github.com/oliviermgx)
-
-**2024** — [Alex Hoyau](https://github.com/lexoyo), [oliviermgx](https://github.com/oliviermgx), [JeremyZXi](https://github.com/JeremyZXi), [SuperDelphi](https://github.com/SuperDelphi)
-
-**2023** — [Alex Hoyau](https://github.com/lexoyo), [Eskeminha](https://github.com/Eskeminha), [Ari Karageorgos](https://github.com/arisk)
-
-**2022** — [Alex Hoyau](https://github.com/lexoyo), [Khaled Bentoumi](https://github.com/BentoumiTech)
-
-**2021** — [Alex Hoyau](https://github.com/lexoyo)
-
-**2020** — [Alex Hoyau](https://github.com/lexoyo)
-
-**2019** — [Alex Hoyau](https://github.com/lexoyo)
-
-**2018** — [Alex Hoyau](https://github.com/lexoyo), [Jean-Baptiste Richardet](https://github.com/JbIPS), [jotakar](https://github.com/jotakar), [swakarm](https://github.com/swakarm)
-
-**2017** — [Alex Hoyau](https://github.com/lexoyo), [Jean-Baptiste Richardet](https://github.com/JbIPS), [Jenn Parker](https://github.com/jennparker), [Rapenne Solène](https://github.com/rapenne-s), [tariqbenezza](https://github.com/tariqbenezza), [singchan](https://github.com/singchan)
-
-**2016** — [Alex Hoyau](https://github.com/lexoyo), [singchan](https://github.com/singchan), [Pierre Ozoux](https://github.com/pierreozoux)
-
-**2015** — [Alex Hoyau](https://github.com/lexoyo), [singchan](https://github.com/singchan), Christophe, [Pierre Ozoux](https://github.com/pierreozoux), [René Föhring](https://github.com/rrrene), [christian-bromann](https://github.com/christian-bromann)
-
-**2014** — [Alex Hoyau](https://github.com/lexoyo), [Camille Gérard-Hirne](https://github.com/camcrock), [neocorp64](https://github.com/NeoCorp), Michele Martone, [peoslaap](https://github.com/peoslaap)
-
-**2013** — [Alex Hoyau](https://github.com/lexoyo), Yann Le Scouarnec, [TheCause](https://github.com/TheCause), [yanhick](https://github.com/yanhick), [Thomas Fetiveau](https://github.com/zabojad)
-
-
-
-<!-- Auto generated contributors -->
-
-The list above is generated from the git history of this repository, so it only covers code. Silex
-owes just as much to people whose work lives elsewhere: see [THANKS.md](THANKS.md).
-
-## Links
-
-- [Official website](https://www.silex.me/)
-- [Manifesto](https://www.silex.me/manifesto/) — our values and commitments
-- [User documentation](https://docs.silex.me/)
-- [Developer documentation](https://docs.silex.me/developer/self-hosting/overview/)
-- [Road map](https://roadmap.silex.me) — help define tasks and priorities
-- [Community forums](https://community.silex.me)
-- [Newsletter (EN)](https://short.silex.me/news_en) | [(FR)](https://short.silex.me/news_fr)
-- [Release announcements](https://fosstodon.org/@silex/tagged/SilexRelease) — every stable release, also available as an [RSS feed](https://fosstodon.org/@silex/tagged/SilexRelease.rss)
-- [OpenCollective](https://opencollective.com/silex) — financial contributions
-
-## Built on
-
-Silex stands on the shoulders of these open-source projects and their communities:
-
-- [GrapesJS](https://github.com/GrapesJS/grapesjs) — front-end drag-and-drop framework
-- [11ty (Eleventy)](https://www.11ty.dev/) — static site generator used for CMS integration
-- [Tauri](https://tauri.app/) — desktop app framework (Rust + WebView)
-- [TypeScript](https://www.typescriptlang.org/) — language used across packages
-
-## Funding
-
-An [OW2 project](https://projects.ow2.org/view/silex/), funded by the [NGI0 Commons Fund](https://www.silex.me/nlnet), supported by its [sponsors and volunteers](https://opencollective.com/silex).
-
-## Credits
-
-Brought to you since 2009 by [Alex Hoyau](https://lexoyo.me) and the Silex community.
-
-Silex is free/libre software. [Join the community](https://community.silex.me/), [contribute](./CONTRIBUTING.md), [donate](https://opencollective.com/silex), or [report bugs](https://github.com/silexlabs/Silex/issues).
+Original upstream documentation and contributor credits are preserved in [docs/upstream](docs/upstream), [THANKS.md](THANKS.md), source headers, and upstream history. Upstream server and desktop source are retained for reference and compatibility; their AI tooling is excluded from the Vibe browser build and is not a Vibe feature.

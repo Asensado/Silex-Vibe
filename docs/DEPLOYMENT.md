@@ -1,0 +1,83 @@
+# Deployment and service setup
+
+## Current status
+
+Only the static, browser-local 0.1.0 editor can currently be deployed. Hosted account authentication, invitations, admin, cloud persistence and direct publishing do not exist yet. A static deployment does not make these features available, and public access to a static URL is not an invite-only account beta. Do not launch the requested hosted beta until its backend controls and tests exist.
+
+No provider resources have been provisioned, credentials saved, paid plans enabled or deployments reported as successful. The retained upstream Docker/Express deployment is not the Vibe multi-user production architecture.
+
+## GitHub fork
+
+The connected GitHub integration can read the account but exposes no fork-creation tool. Local `gh auth status` reports expired Asensado credentials. Complete authentication yourself; do not paste tokens into chat or repository files:
+
+```sh
+gh auth login --hostname github.com --web
+gh auth status
+gh repo fork silexlabs/Silex --fork-name Silex-Vibe --clone=false
+```
+
+Verify the returned owner/repository is `Asensado/Silex-Vibe` before setting the origin:
+
+```sh
+git remote add origin https://github.com/Asensado/Silex-Vibe.git
+git remote -v
+# After reviewing and manually exercising the editor:
+git push -u origin codex/foundation
+```
+
+If `origin` already exists, inspect it instead of adding/replacing it blindly. Preserve `upstream` pointing at silexlabs/Silex. A future PR to Asensado's main branch should describe the local foundation and its limitations, rather than present it as the finished hosted product. Do not submit to upstream without meeting its contribution policies.
+
+## Static Cloudflare Pages preview
+
+After account access is established and reviewed:
+
+1. Build locally using Node 24/pnpm 10.34.4; run the documented checks.
+2. Use an existing Cloudflare **Free** account and Pages project. Review account billing first. Do not enable Workers Paid, R2 or automatic paid services.
+3. Either connect the fork (build command `pnpm build`, output `dist/vibe`) with Node 24 configured, or upload an already-built `dist/vibe` through the provider's supported direct-upload workflow.
+4. Preserve `_headers` and `_redirects` (the `/editor` route maps to `editor.html`). The static dev server's security headers and Pages headers are intentionally consistent. HTTPS must be used in production.
+5. Restrict preview access with an existing approved access solution if required; this source has no invitation gate. Do not describe a publicly accessible local editor as an authenticated beta.
+6. Verify the provider's deployment result and URL, then exercise actual saving, imports, preview and exports on that exact origin. Browser-local projects do not automatically move between localhost and hosted origins.
+7. Publish corresponding source for the exact deployed version with its lockfile/build instructions and an obvious source link. Update the Vibe UI's upstream-only source link to include the verified fork/source version before a network release.
+
+This is a deployment procedure, not evidence of an executed deployment. No Cloudflare binding IDs or production domains have been invented.
+
+## Verified infrastructure constraints
+
+Official documentation checked 2026-11-29; check again before provisioning. Figures describe service plans, not this account's available remaining quota.
+
+| Service | Documented free allowance/constraint | Design consequence |
+| --- | --- | --- |
+| [Workers](https://developers.cloudflare.com/workers/platform/limits/) | 100,000 requests/day, 10 ms CPU/request, 128 MB isolate memory | Browser/Actions builds; small authenticated APIs; no Express/filesystem assumptions |
+| [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) | 5 million rows read/day, 100,000 written/day, 5 GB total storage | Index tenant queries; avoid per-keystroke saves and provider polling |
+| [D1 limits](https://developers.cloudflare.com/d1/platform/limits/) | 500 MB/database on Free, 2 MB maximum string/BLOB/row; seven-day Time Travel | Separate metadata from large assets; independent backups |
+| [Pages](https://developers.cloudflare.com/pages/platform/limits/) | 500 builds/month, one build at a time, 20-minute timeout | Bundle builds; prefer explicit preview releases |
+| [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard public-repository hosted runners remain free; larger/private runners and stored artifacts may incur charges | Use public source with standard Ubuntu runner, no unnecessary artifacts or caches |
+| [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | 1 GB published site, 100 GB/month soft bandwidth, 10-minute deployment timeout; restrictions on commercial transaction/SaaS use | Explain destination restrictions; offer another provider when unsuitable |
+| [R2](https://developers.cloudflare.com/r2/pricing/) | Free allowance exists, but usage above it is billed | Not activated. A free allowance is not a spending cap; get approval before enabling billing/overage exposure |
+| [Brevo API](https://developers.brevo.com/docs/api-limits) | Per-endpoint API request limits are distinct from account email-send quotas | Use quota reservation and cooldowns; read actual plan before enabling delivery |
+
+Brevo's pricing page did not expose a usable email-plan table through the research tool. A commonly cited daily allowance is deliberately not treated as a verified current account limit. Read the account's transactional allowance before configuring any quota. Initial policies should warn at 50% and cap nonessential usage at 80%, aligned with provider reset periods; these server-side counters are planned, not implemented.
+
+## Backend integration prerequisites (future releases)
+
+The following are implementation acceptance steps, not commands that work against 0.1.0.
+
+**D1:** create a development database only after a Worker schema and migration system exists. Bind it through checked-in configuration with non-secret IDs. Use prepared statements and `(owner_id, project_id)` ownership indexes. Test foreign-tenant reads/writes, atomic revision updates and invitation redemption. Back up before migrations; verify restore against staging. Large projects must not exceed D1 row limits.
+
+**R2:** do not enable it without explicit approval of billing/overage exposure. First implement content validation, ownership scoping, signed upload limits, conservative operation/storage quotas, deletion/retention rules and a no-R2 deployment option.
+
+**Brevo:** create a verified sender/domain and narrowly scoped API access through provider controls. Store the key only in Worker secret storage. Configure sender DNS using the provider's actual SPF/DKIM instructions; create DMARC with the domain owner's approval, avoiding duplicate SPF records. Implement random single-use passcodes, hashed challenge storage, expiry, attempts, cooldowns, per-email/IP/global reservations and generic anti-enumeration responses. Verify delivery in a non-production account; record failures without logging codes. No email templates or login API are yet connected.
+
+**Google OAuth:** register an application with exact HTTPS redirect URIs only after callback routes exist. Use state, nonce and PKCE where appropriate; verify issuer/audience/signature and verified email. Require ownership proof for identity linking. Apply the same server invitation and approval policy as email login. Keep secrets in Worker secret storage.
+
+**GitHub publishing:** prefer a GitHub App with access only to selected repositories. Define callback/state validation and encrypted expiring credentials before connecting users. Generate portable static output and a Pages deployment workflow. Track real provider run/deployment IDs and handle revoked authorization. Do not request access to unrelated repositories.
+
+**Cloudflare publishing:** prefer a supported authorization flow if available for the intended integration; otherwise use a narrowly scoped Pages token for the user's selected account/project. Never request a global API key. Enforce origin, ownership, credential encryption and operation quotas server-side. Confirm deployment completion through provider responses, not elapsed time.
+
+**Initial administrator/invitations:** there is no admin bootstrap command in this release. Before creating one, design a one-time out-of-band bootstrap protected against races, secure sessions and fresh step-up verification. Invitation creation/revocation must hash stored codes, atomically reserve limited uses, support expiry/email restrictions and leave sanitized audit events. `/asensado/admin` alone provides no security.
+
+## Updates, rollback and backups
+
+For the local edition: export project JSON outside the browser, keep the old source commit, install the reviewed lockfile, build, and exercise importing those backups before replacing a deployed static version. Unknown future schema versions must not be downgraded silently. Use the provider's existing deployment rollback mechanism only after confirming the target version. Static rollback does not restore deleted IndexedDB data.
+
+For the future hosted platform: database and asset backups must be independent of release artifacts; prove a restore before production migrations. Use expand/contract schema changes and matching versioned source releases. Rotate Worker secrets and integration encryption keys through provider controls, preserving a bounded key-decryption window and re-encrypting records. Revoke provider tokens on disconnect or compromise. Never store them in this repository or a frontend environment variable.

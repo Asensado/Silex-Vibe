@@ -1,0 +1,5 @@
+
+> @asensado/silex-vibe@0.1.0 lint /home/gabrielbuena/Documents/ChatGPT/Silex Vibe
+> node scripts/extract-i18n.mjs --check && eslint "{editor,server,common}/**/*.ts"
+
+i18n:extract --check passed: en.json is in sync with source.

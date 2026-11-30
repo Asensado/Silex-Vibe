@@ -832,10 +832,10 @@ export default (editor: Editor, opts) => {
       },
       // Css written outside of Silex may hold a single token, and it may name the axes in
       // the other order: `top` means `center top` and `top left` means `left top`
-      fromStyle: (style, { name, separator }) => {
+      fromStyle: (style, { name }) => {
         const value = style[name]
         const parts = `${(Array.isArray(value) ? value[value.length - 1] : value) ?? ''}`
-          .split(separator)
+          .split(/\s+/)
           .map(part => part.trim())
           .filter(Boolean)
         const swapped = ['top', 'bottom'].includes(parts[0])

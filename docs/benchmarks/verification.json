@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "upstreamCommit": "b159d24303b64923157ec77eaf68122a29e4ed46",
+  "date": "2026-11-29",
+  "node": "24.22.3",
+  "pnpm": "10.34.4",
+  "automated": {
+    "suitesPassed": 28,
+    "testsPassed": 180,
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed with two editor size warnings",
+    "productionAuditKnownVulnerabilities": 0,
+    "licenseByteComparison": "unchanged",
+    "secretSignatureCheck": "passed; limited signatures, not a complete audit"
+  },
+  "notVerified": [
+    "independent security audit",
+    "cross-browser and physical mobile testing",
+    "Lighthouse",
+    "memory and interaction latency",
+    "native touch dragging and broad nesting/reordering acceptance",
+    "cloud authentication and integrations",
+    "hosted CI",
+    "remote fork and deployment"
+  ],
+  "browserObserved": [
+    "real mouse insertion before and after page switching",
+    "phone-size insertion and saving",
+    "inline text and undo/redo",
+    "shared header propagation to CMS detail page",
+    "CMS list-to-detail sandboxed preview navigation",
+    "CMS update preserves extra designed sections",
+    "homepage-to-editor navigation"
+  ]
+}

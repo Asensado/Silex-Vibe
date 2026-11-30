@@ -1,0 +1,38 @@
+assets by status 1.93 MiB [cached] 2 assets
+assets by path . 1.82 MiB
+  asset js/main.js 1.82 MiB [compared for emit] [minimized] [big] 1 related asset
+  asset index.html 1.66 KiB [compared for emit] [minimized]
+Entrypoint main [big] 1.93 MiB = css/admin.0bf55f97.css 112 KiB js/main.cd56fdcc.js 1.82 MiB
+orphan modules 4.15 MiB (javascript) 883 bytes (runtime) [orphan] 223 modules
+runtime modules 1.46 KiB 6 modules
+cacheable modules 4.13 MiB (javascript) 117 KiB (css/mini-extract)
+  modules by path ./node_modules/.pnpm/ 106 KiB
+    ./node_modules/.pnpm/grapesjs-blocks-basic@1.0.2/node_modules/grapesjs-blocks-ba...(truncated) 8.26 KiB [built] [code generated]
+    ./node_modules/.pnpm/grapesjs-style-filter@1.0.2/node_modules/grapesjs-style-fil...(truncated) 2.15 KiB [built] [code generated]
+    ./node_modules/.pnpm/grapesjs-plugin-forms@2.0.6/node_modules/grapesjs-plugin-fo...(truncated) 7.88 KiB [built] [code generated]
+    ./node_modules/.pnpm/grapesjs-custom-code@1.0.2/node_modules/grapesjs-custom-cod...(truncated) 5.54 KiB [built] [code generated]
+    ./node_modules/.pnpm/grapesjs-style-border@1.0.4/node_modules/grapesjs-style-bor...(truncated) 3.79 KiB [built] [code generated]
+    ./node_modules/.pnpm/grapesjs-style-bg@2.0.2/node_modules/grapesjs-style-bg...(truncated) 23.6 KiB [built] [code generated]
+    ./node_modules/.pnpm/grapesjs-parser-postcss@1.0.3/node_modules/grapesjs-parser-...(truncated) 50.6 KiB [built] [code generated]
+    + 2 modules
+  modules by path ./editor/ 4.03 MiB (javascript) 117 KiB (css/mini-extract)
+    ./editor/index.ts + 206 modules 4.03 MiB [built] [code generated]
+    css ./node_modules/.pnpm/css-loader@7.1.5_webpack@5.112.2/node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/.pnpm/sass-loader@17.1.0_sass@1.108.1_webpack@5.112.2/node_modules/sass-loader/dist/cjs/index.js??ruleSet[1].rules[0].use[2]!./editor/css/index.scss 117 KiB [built] [code generated]
+
+WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets:
+  js/main.cd56fdcc.js (1.82 MiB)
+  js/main.js (1.82 MiB)
+
+WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  main (1.93 MiB)
+      css/admin.0bf55f97.css
+      js/main.cd56fdcc.js
+
+WARNING in webpack performance recommendations:
+You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+For more info visit https://webpack.js.org/guides/code-splitting/
+
+webpack 5.112.2 compiled with 3 warnings in 63575 ms
