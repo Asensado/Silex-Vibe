@@ -6,6 +6,7 @@
 
 - Added direct links to the corresponding Vibe release source from the homepage and editor, preserving upstream attribution.
 - Marked the package and interface with the alpha version.
+- Isolated retained filesystem tests in a unique temporary directory and awaited initialization before cleanup, removing a repeat-run race.
 
 - Reorganized the designer into a persistent vertical tool rail and a separate content panel, with keyboard navigation and a current-page selector.
 - Split the inspector into working Style and Settings tabs; grouped native controls into Layout, Spacing, Size, Typography, Appearance and advanced positioning/effects.

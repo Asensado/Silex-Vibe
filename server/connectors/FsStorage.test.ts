@@ -1,12 +1,24 @@
-import { expect, beforeEach, afterAll, it, describe } from '@jest/globals'
+import { expect, afterEach, afterAll, it, describe } from '@jest/globals'
 import { ServerConfig } from '../config'
-import { FsStorage } from './FsStorage'
-import { readFileSync, rmdirSync, statSync } from 'fs'
+import { FsStorage as BaseFsStorage } from './FsStorage'
+import { mkdtempSync, readFileSync, rmSync, statSync } from 'fs'
 import { join } from 'path'
+import { tmpdir } from 'os'
 import { WEBSITE_DATA_FILE } from '~/common/constants'
 import { EMPTY_WEBSITE } from '~/common/types'
 
-const storageRootPath = '/tmp/silex-tests'
+const testDirectory = mkdtempSync(join(tmpdir(), 'silex-storage-tests-'))
+const storageRootPath = join(testDirectory, 'storage')
+const initializations: Promise<void>[] = []
+// The retained connector starts initialization in its constructor. Wait for the
+// real work before cleanup; a fixed sleep can leave writes running after tests.
+class FsStorage extends BaseFsStorage {
+  protected initFs() {
+    const pending = super.initFs()
+    initializations.push(pending)
+    return pending
+  }
+}
 const assetsFolder = 'assets'
 const dummySession = {}
 const dummyId = 'dummy id'
@@ -20,16 +32,14 @@ const dummyWebsite = {
   publication: {},
 }
 
-beforeEach(() => {
+afterEach(async () => {
+  await Promise.all(initializations.splice(0))
 })
 
 afterAll(() => {
-  rmdirSync(storageRootPath, { recursive: true })
+  rmSync(testDirectory, { recursive: true, force: true })
 })
 
-async function sleep(ms: number) {
-  return new Promise(resolve => setTimeout(resolve, ms))
-}
 describe('FsStorage website', () => {
   it('should create the root folder', async () => {
     expect(() => statSync(storageRootPath)).toThrow()
@@ -37,7 +47,7 @@ describe('FsStorage website', () => {
       path: storageRootPath,
       assetsFolder,
     })
-    await sleep(100)
+    await Promise.all(initializations)
     expect(() => statSync(storageRootPath)).not.toThrow()
   })
   it('should create a new website', async () => {
