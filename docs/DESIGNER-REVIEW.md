@@ -1,6 +1,6 @@
 # Designer sidebar and icon review
 
-The current UI changes remain local until you review the latest build. GitHub tracking: [designer review issue](https://github.com/Asensado/Silex-Vibe/issues/1).
+The fork owner authorized publishing this update without waiting for manual review on 2026-11-29. These scenarios remain recommended acceptance checks. GitHub tracking: [designer review issue](https://github.com/Asensado/Silex-Vibe/issues/1).
 
 ## What changed
 
@@ -19,4 +19,4 @@ Reference interaction patterns: [Webflow's Navigator](https://help.webflow.com/h
 5. Try spacing values `0`, an empty field, `abc`, and `100000`. Confirm the engine gives understandable behavior and does not lose unrelated work. Switch breakpoints and confirm edits remain scoped as expected.
 6. On a phone, open and close the insert/inspector panels, insert an element, edit text and styles, save, and reopen. Export an editable backup before trying destructive operations.
 
-The repository's AGENTS.md states: **“Do not push anything until your user has tested these cases by hand, on your last change.”** Automated checks do not replace this review. No editor screenshots were driven or fabricated for this update. If contributing upstream later, follow its contribution policy, understand the submitted source, and use the [Silex documentation](https://docs.silex.me/) as needed.
+For future upstream contributions, the repository's AGENTS.md states: **“Do not push anything until your user has tested these cases by hand, on your last change.”** The owner superseded this publication gate for the fork in this session. Automated checks and agent-driven screenshots do not establish human review. If contributing upstream later, follow its contribution policy, understand the submitted source, and use the [Silex documentation](https://docs.silex.me/) as needed.

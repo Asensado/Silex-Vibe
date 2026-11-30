@@ -229,3 +229,6 @@ body.left-closed.right-closed .workspace { grid-template-columns: var(--rail-wid
   .gjs-layer-title { min-height: 44px; }
   .gjs-layer-name { min-height: 38px; }
 }
+
+/* Canvas.fitViewport owns positioning and its gutter. */
+.gjs-cv-canvas__frames { padding: 0; }

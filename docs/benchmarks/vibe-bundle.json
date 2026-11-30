@@ -25,13 +25,13 @@
     },
     "editor.html": {
       "htmlBytes": 10846,
-      "initialJavaScriptBytes": 1282018,
-      "initialAssetBytes": 1362162,
+      "initialJavaScriptBytes": 1282060,
+      "initialAssetBytes": 1362237,
       "files": [
         {
-          "path": "css/main.d6954fb5.css",
-          "bytes": 80144,
-          "gzipBytes": 16406
+          "path": "css/main.dec769fc.css",
+          "bytes": 80177,
+          "gzipBytes": 16409
         },
         {
           "path": "js/runtime.94116d6a.js",
@@ -49,9 +49,9 @@
           "gzipBytes": 19616
         },
         {
-          "path": "js/main.cebf4950.js",
-          "bytes": 90319,
-          "gzipBytes": 26924
+          "path": "js/main.d18dec46.js",
+          "bytes": 90361,
+          "gzipBytes": 26936
         }
       ]
     }

@@ -1,14 +1,28 @@
 # Silex Vibe
 
-A free, open-source visual website builder maintained by **Asensado**, based on [Silex](https://github.com/silexlabs/Silex) by lexoyo and Silex Labs. **0.1.0 is an early local development foundation, not the production multi-user platform.**
+A free, open-source visual website builder with a Webflow-inspired workspace, shared layouts, a simple CMS, and portable exports. Maintained by **Asensado**, based on [Silex](https://github.com/silexlabs/Silex) by lexoyo and Silex Labs. **0.1.0 is an early local development foundation, not the production multi-user platform.**
 
 Silex Vibe keeps the upstream GrapesJS editing engine. No subscriptions, paywalled features, telemetry, AI integrations, or proprietary website runtime are included in the Vibe browser entry point.
+
+## See the workspace
+
+Real captures of the running local edition, using its editable studio project.
+
+![Silex Vibe designer with Navigator, canvas and Style inspector](docs/screenshots/designer.jpg)
+
+| Homepage | Local CMS |
+| --- | --- |
+| ![Silex Vibe homepage](docs/screenshots/homepage.jpg) | ![CMS collection and entries in the designer](docs/screenshots/cms.jpg) |
+
+Screenshots show the development edition, not a hosted account dashboard. [Capture details](docs/screenshots/README.md).
 
 ## Run locally
 
 Use Node.js 24 and pnpm 10.34.4:
 
 ```sh
+git clone https://github.com/Asensado/Silex-Vibe.git
+cd Silex-Vibe
 npm install --global pnpm@10.34.4
 pnpm install --filter @asensado/silex-vibe --frozen-lockfile
 pnpm build
@@ -38,7 +52,7 @@ Use **Export editable project** for an independent backup. Browser storage is de
 
 Account authentication, invitations, Brevo, Google OAuth, hosted dashboards, `/asensado/admin`, D1/R2 storage, provider monitoring, GitHub/Cloudflare connections, and direct publishing are **not implemented**. No provider status is simulated. Custom JavaScript, executable embeds and custom frame headers are rejected in this release; a separate-origin architecture is required before enabling them. Native upstream project files are not yet interchangeable with the versioned Vibe wrapper; do not overwrite originals.
 
-The [Asensado/Silex-Vibe fork](https://github.com/Asensado/Silex-Vibe) exists and is configured as origin. Current implementation changes remain local pending manual review; no cloud deployment has been performed.
+Source is published in [Asensado/Silex-Vibe](https://github.com/Asensado/Silex-Vibe). The repository contains the homepage, designer, local CMS, export tools and CI workflow. No cloud deployment has been performed.
 
 ## Verify
 

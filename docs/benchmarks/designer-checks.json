@@ -12,7 +12,7 @@
     "compiledHtml": "unique IDs and ARIA targets checked",
     "localEditorHttpStatus": 200
   },
-  "manualReview": "pending for this latest change; no editor screenshots driven",
+  "manualReview": "Not claimed. Fork owner explicitly waived the publication hold on 2026-11-29; later agent-driven UI checks and real screenshots are documented in docs/VALIDATION.md.",
   "github": {
     "fork": "https://github.com/Asensado/Silex-Vibe",
     "upstreamParent": "silexlabs/Silex",
@@ -22,9 +22,10 @@
       "https://github.com/Asensado/Silex-Vibe/milestone/2"
     ],
     "reviewIssue": "https://github.com/Asensado/Silex-Vibe/issues/1",
-    "implementationPushed": false,
+    "implementationPushed": true,
     "pullRequestOpened": false,
-    "cloudDeployed": false
+    "cloudDeployed": false,
+    "publicationBranch": "main"
   },
   "dependenciesChanged": false,
   "cspWeakened": false

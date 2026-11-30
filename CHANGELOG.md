@@ -6,7 +6,10 @@
 - Split the inspector into working Style and Settings tabs; grouped native controls into Layout, Spacing, Size, Typography, Appearance and advanced positioning/effects.
 - Added property and layer search without rewriting saved project styles.
 - Replaced missing Font Awesome glyphs and toolbar/block/homepage symbols with original local SVGs; disabled the engine's blocked CDN icon stylesheet.
-- Created the Asensado/Silex-Vibe fork, configured origin, and established the first two milestones and the designer review issue. Implementation pushes await manual review.
+- Created the Asensado/Silex-Vibe fork, configured origin, and established the first two milestones and the designer review issue. Published the local foundation and documented its actual release boundaries.
+
+- Fixed canvas Fit positioning after resizing, kept desktop styles at the base breakpoint, and mounted class controls once.
+- Added current homepage, designer and CMS screenshots to the README.
 
 ## 0.1.0 — development foundation — 2026-11-29
 

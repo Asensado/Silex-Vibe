@@ -10,17 +10,18 @@ No provider resources have been provisioned, credentials saved, paid plans enabl
 
 The fork exists at **https://github.com/Asensado/Silex-Vibe** and its upstream parent was verified as `silexlabs/Silex`. The checkout's `origin` points to that fork; `upstream` remains the original Silex repository. GitHub authentication was verified with network access. A network-restricted execution can report a misleading authentication failure; check on the host before replacing credentials.
 
-Current implementation changes are local. The repository's AGENTS.md requires manual review of the latest change before pushing. After that review:
+The Vibe implementation and current README/screenshots are published on the fork's `main` branch. On 2026-11-29, the fork owner explicitly authorized publication without waiting for manual review. This is source publication, not evidence of human acceptance testing or a cloud deployment. Future upstream contributions still follow the upstream contribution policy.
+
+For subsequent source updates, verify the destination and use a normal, non-forced push from your working branch:
 
 ```sh
-gh auth status
 git remote -v
 git push -u origin codex/foundation
 ```
 
 Do not blindly replace an existing origin or push to upstream. For a fresh installation without a fork, authenticate with `gh auth login --hostname github.com --web`, then create it using `gh repo fork silexlabs/Silex --fork-name Silex-Vibe --clone=false --remote=false`. No tokens belong in chat or repository files.
 
-The fork has [foundation](https://github.com/Asensado/Silex-Vibe/milestone/1) and [secure platform](https://github.com/Asensado/Silex-Vibe/milestone/2) milestones, plus a [designer/manual-review issue](https://github.com/Asensado/Silex-Vibe/issues/1). No implementation branch, pull request or production deployment has been published.
+The fork has [foundation](https://github.com/Asensado/Silex-Vibe/milestone/1) and [secure platform](https://github.com/Asensado/Silex-Vibe/milestone/2) milestones, plus a [designer issue](https://github.com/Asensado/Silex-Vibe/issues/1). The local foundation is published; no production deployment or upstream pull request is claimed.
 
 ## Static Cloudflare Pages preview
 

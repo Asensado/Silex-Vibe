@@ -278,8 +278,8 @@ function closeMobilePanels() {
 function fitCanvas() {
   if (!editor) return
   const zoom = $<HTMLSelectElement>('zoom').value
-  const width = parseFloat(editor.Devices.getSelected()?.get('width') || '1280')
-  editor.Canvas.setZoom(zoom === 'fit' ? Math.min(100, Math.max(10, (($('canvas').clientWidth - 32) / width) * 100)) : Number(zoom))
+  editor.refresh()
+  editor.Canvas.fitViewport({ ignoreHeight: true, gap: 16, zoom: value => zoom === 'fit' ? Math.min(100, Math.max(10, value)) : Number(zoom) })
 }
 function togglePanel(side: 'left' | 'right', open?: boolean) {
   const isOpen = open ?? document.body.classList.contains(`${side}-closed`)
@@ -302,7 +302,7 @@ function updateSelection() {
   $('inspector-empty').hidden = Boolean(selected)
   $('inspector-content').hidden = !selected
   const device = editor.Devices.getSelected()
-  $('inspector-breakpoint').textContent = device?.get('widthMedia') ? `Overrides ≤ ${device.get('widthMedia')}` : 'Base styles'
+  $('inspector-breakpoint').textContent = parseFloat(device?.get('widthMedia') || '0') > 0 ? `Overrides ≤ ${device!.get('widthMedia')}` : 'Base styles'
   propertySearch?.refresh()
   $('selection-help').textContent = editor.Pages.getSelected()?.get('vibeCmsEntryId') ? 'CMS detail page. Edit its content in CMS; the header and footer remain shared.' : selected ? 'Edit styles below. Double-click text on the canvas to write.' : 'Click the canvas or choose a layer.'
   $<HTMLButtonElement>('duplicate').disabled = !editable || selected?.get('copyable') === false
@@ -646,9 +646,11 @@ async function start() {
     parser: { optionsHtml: { allowScripts: false, allowUnsafeAttr: false, allowUnsafeAttrValue: false } },
     canvas: { allowExternalDrop: false, frameContent: '<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'none\'; style-src \'unsafe-inline\'; img-src data: https:; media-src https:; font-src https:; form-action \'none\'; base-uri \'none\'"></head><body></body></html>' },
     i18n: { locale: 'en', messages: { en: { styleManager: { sectors: { general: 'Layout', dimension: 'Size', typography: 'Typography', decorations: 'Appearance', flex: 'Flex & grid', position: 'Position & overflow', extra: 'Effects' } } } } },
-    deviceManager: { devices: [{ id: 'desktop', name: 'Desktop', width: '1280px' }, { id: 'tablet', name: 'Tablet', width: '768px', widthMedia: '991px' }, { id: 'mobile', name: 'Mobile', width: '390px', widthMedia: '767px' }, { id: 'reflow', name: 'Reflow', width: '320px', widthMedia: '375px' }] },
+    deviceManager: { devices: [{ id: 'desktop', name: 'Desktop', width: '1280px', widthMedia: '0px' }, { id: 'tablet', name: 'Tablet', width: '768px', widthMedia: '991px' }, { id: 'mobile', name: 'Mobile', width: '390px', widthMedia: '767px' }, { id: 'reflow', name: 'Reflow', width: '320px', widthMedia: '375px' }] },
     blockManager: { appendTo: '#blocks', appendOnClick: (block) => { insert(block.getContent() as string); closeMobilePanels() } },
-    layerManager: { appendTo: '#layers' }, traitManager: { appendTo: '#traits' }, selectorManager: { appendTo: '#selectors' },
+    layerManager: { appendTo: '#layers' }, traitManager: { appendTo: '#traits' },
+    // Mount selectors explicitly: the engine's shallow editor also inherits appendTo.
+    selectorManager: { appendTo: '' },
     styleManager: { appendTo: '#styles', sectors: [
       { id: 'general', name: 'Layout', open: true, properties: ['display', { property: 'gap', type: 'integer', units: ['px', 'rem', '%'] }] },
       { id: 'dimension', name: 'Size & spacing', open: false, properties: ['width', 'height', 'min-width', 'min-height', 'max-width', 'max-height', 'margin', 'padding'] },
@@ -668,7 +670,7 @@ async function start() {
     ],
     pluginsOpts: { [basicBlocks.toString()]: { blocks: ['text', 'image', 'link', 'video'], category: 'Elements' }, [forms.toString()]: { blocks: ['form', 'input', 'textarea', 'select', 'button', 'label', 'checkbox', 'radio'] } },
   })
-  editor.on('load', () => { configureInspector(editor); updateSelection() })
+  editor.on('load', () => { $('selectors').replaceChildren(editor.Selectors.render([])); configureInspector(editor); fitCanvas(); updateSelection() })
   editor.on('destroy', () => { disposeIcons(); propertySearch?.dispose() })
   const accessibleBlocks = () => {
     document.querySelectorAll<HTMLElement>('#blocks .gjs-block').forEach(block => {
